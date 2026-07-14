@@ -1,0 +1,197 @@
+/* ===== Simulador de Agente de IA con Herramientas — estilos (sin CDNs) ===== */
+:root {
+  --fondo: #0e1424;
+  --fondo-panel: #182136;
+  --fondo-panel-2: #212d47;
+  --texto: #eaf0ff;
+  --texto-suave: #aab6d6;
+  --acento: #7dd3fc;
+  --acento-fuerte: #38bdf8;
+  --agente: #a78bfa;
+  --tool: #34d399;
+  --tool-2: #fbbf24;
+  --ok: #34d399;
+  --borde: #2b3752;
+  --sombra: 0 10px 26px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: linear-gradient(160deg, #0a0f1c 0%, #0e1424 55%, #121a30 100%);
+  color: var(--texto);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+/* ===== Cabecera ===== */
+.cabecera {
+  padding: 28px 20px 20px;
+  border-bottom: 1px solid var(--borde);
+  background: rgba(14, 20, 36, 0.6);
+}
+.cabecera-interior { max-width: 1180px; margin: 0 auto; }
+.cabecera h1 { margin: 0 0 8px; font-size: 1.95rem; }
+.subtitulo { margin: 0 0 12px; color: var(--texto-suave); max-width: 880px; font-size: 1.02rem; }
+.etiqueta-modo {
+  display: inline-block;
+  background: rgba(52, 211, 153, 0.15);
+  color: var(--ok);
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* ===== Layout ===== */
+.contenido {
+  max-width: 1180px;
+  margin: 22px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+.panel {
+  background: var(--fondo-panel);
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: var(--sombra);
+}
+.panel h2 { margin: 0 0 12px; font-size: 1.15rem; }
+.panel h3 { margin: 18px 0 10px; font-size: 0.98rem; color: var(--acento); }
+.ayuda { color: var(--texto-suave); font-size: 0.9rem; margin: 0 0 12px; }
+
+/* ===== Campos ===== */
+.etiqueta-campo {
+  display: block;
+  margin: 10px 0 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.selector, .area-texto, .entrada {
+  width: 100%;
+  background: var(--fondo-panel-2);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 11px 12px;
+  font-size: 0.96rem;
+  font-family: inherit;
+}
+.area-texto { resize: vertical; min-height: 70px; margin-top: 12px; }
+.selector:focus, .area-texto:focus, .entrada:focus { outline: 2px solid var(--acento); border-color: var(--acento); }
+
+/* ===== Botones ===== */
+.boton {
+  background: var(--acento-fuerte);
+  color: #04121f;
+  border: none;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.05s ease, background 0.15s ease;
+}
+.boton:hover { background: var(--acento); }
+.boton:active { transform: translateY(1px); }
+.boton:disabled { opacity: 0.55; cursor: default; }
+.boton-secundario { background: transparent; color: var(--acento); border: 1px solid var(--acento); }
+.boton-secundario:hover { background: rgba(125, 211, 252, 0.12); }
+.fila-botones { display: flex; gap: 10px; margin-top: 14px; flex-wrap: wrap; }
+.fila-botones .boton { flex: 1; min-width: 140px; }
+
+/* ===== Lista de herramientas ===== */
+.lista-tools { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.lista-tools li {
+  background: var(--fondo-panel-2);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+}
+.lista-tools .tool-nombre { font-weight: 700; color: var(--tool); font-family: 'Consolas', monospace; }
+.lista-tools .tool-desc { color: var(--texto-suave); display: block; margin-top: 2px; }
+
+.bloque-real { margin-top: 18px; border-top: 1px dashed var(--borde); padding-top: 12px; }
+.bloque-real summary { cursor: pointer; color: var(--acento); font-weight: 600; }
+
+/* ===== Traza ===== */
+.panel-traza { min-height: 520px; }
+.cabecera-traza { display: flex; justify-content: space-between; align-items: center; }
+.contador-pasos {
+  font-size: 0.82rem;
+  color: var(--texto-suave);
+  background: var(--fondo-panel-2);
+  border: 1px solid var(--borde);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.traza { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.traza-vacia { color: var(--texto-suave); font-style: italic; text-align: center; padding: 40px 0; }
+
+.paso {
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--borde);
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: var(--fondo-panel-2);
+  animation: aparecer 0.28s ease;
+}
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+.paso-cabecera { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.92rem; }
+.paso-num {
+  background: var(--borde);
+  color: var(--texto);
+  border-radius: 999px;
+  width: 22px; height: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 0.78rem;
+}
+.paso-cuerpo { margin-top: 6px; font-size: 0.9rem; color: var(--texto-suave); white-space: pre-wrap; }
+.paso-cuerpo code {
+  background: #0b1120; color: #cbd5e1;
+  padding: 1px 6px; border-radius: 5px; font-size: 0.86rem;
+}
+
+/* Tipos de paso (color del borde y del ícono) */
+.paso-razonar { border-left-color: var(--agente); }
+.paso-razonar .paso-cabecera { color: var(--agente); }
+.paso-tool { border-left-color: var(--tool); }
+.paso-tool .paso-cabecera { color: var(--tool); }
+.paso-resultado { border-left-color: var(--tool-2); }
+.paso-resultado .paso-cabecera { color: var(--tool-2); }
+
+.resultado-final {
+  margin-top: 16px;
+  border: 1px solid rgba(52, 211, 153, 0.4);
+  background: rgba(52, 211, 153, 0.08);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.resultado-final h3 { margin: 0 0 8px; color: var(--ok); }
+.resultado-final div { font-size: 0.95rem; }
+
+/* ===== Pie ===== */
+.pie {
+  max-width: 1180px;
+  margin: 10px auto 30px;
+  padding: 16px 20px;
+  color: var(--texto-suave);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 900px) {
+  .contenido { grid-template-columns: 1fr; }
+  .cabecera h1 { font-size: 1.55rem; }
+}

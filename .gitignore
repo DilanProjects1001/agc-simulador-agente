@@ -1,0 +1,12 @@
+# Dependencias y artefactos que no deben versionarse
+node_modules/
+_edge_profile/
+dist/
+.wrangler/
+*.log
+
+# Config con claves reales (nunca subir)
+.env
+.env.local
+
+# ui_shots/ se mantiene versionado como evidencia visual del portafolio

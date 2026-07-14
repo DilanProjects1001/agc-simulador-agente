@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador de Agente de IA con Herramientas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="cabecera">
+    <div class="cabecera-interior">
+      <h1>🤖 Simulador de Agente de IA con Herramientas</h1>
+      <p class="subtitulo">
+        Escribe una instrucción en lenguaje natural. El agente <strong>razona</strong>,
+        elige la <strong>herramienta correcta</strong> (buscar en la hoja, enviar Telegram,
+        actualizar el CRM, resumir) y ejecuta un <strong>plan paso a paso</strong> con una
+        traza visible. Demuestra <em>tool-use</em> / orquestación de agentes.
+        Funciona sin conexión ni claves (modo simulado).
+      </p>
+      <span class="etiqueta-modo" id="etiquetaModo">Modo simulado · sin conexión</span>
+    </div>
+  </header>
+
+  <main class="contenido">
+    <!-- Columna izquierda: entrada y herramientas -->
+    <section class="panel panel-entrada" aria-label="Instrucción">
+      <h2>📝 Instrucción</h2>
+      <p class="ayuda">Prueba un ejemplo o escribe la tuya.</p>
+
+      <label for="selectorEjemplo" class="etiqueta-campo">Ejemplos</label>
+      <select id="selectorEjemplo" class="selector"></select>
+
+      <textarea id="entradaInstruccion" class="area-texto" rows="3"
+        placeholder="Ej: busca el pedido 114 y avisa al cliente por Telegram"></textarea>
+
+      <div class="fila-botones">
+        <button id="btnEjecutar" class="boton" type="button">▶ Ejecutar agente</button>
+        <button id="btnLimpiar" class="boton boton-secundario" type="button">Limpiar traza</button>
+      </div>
+
+      <h3>🧰 Herramientas disponibles</h3>
+      <ul class="lista-tools" id="listaTools"></ul>
+
+      <details class="bloque-real">
+        <summary>⚙️ Modo real con LLM (opcional)</summary>
+        <p class="ayuda">
+          Pega una clave de OpenAI o Anthropic para usar <em>function calling</em> real.
+          Si se deja vacío, todo corre en modo simulado (recomendado para la demo).
+        </p>
+        <label class="etiqueta-campo" for="proveedorLLM">Proveedor</label>
+        <select id="proveedorLLM" class="selector">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI (GPT)</option>
+        </select>
+        <label class="etiqueta-campo" for="claveLLM">Clave de API</label>
+        <input id="claveLLM" class="entrada" type="password" placeholder="sk-... (opcional)" />
+      </details>
+    </section>
+
+    <!-- Columna derecha: traza -->
+    <section class="panel panel-traza" aria-label="Traza de ejecución">
+      <div class="cabecera-traza">
+        <h2>🧠 Traza del agente</h2>
+        <span class="contador-pasos" id="contadorPasos">0 pasos</span>
+      </div>
+      <div id="traza" class="traza" aria-live="polite">
+        <div class="traza-vacia">La traza aparecerá aquí al ejecutar una instrucción.</div>
+      </div>
+
+      <div class="resultado-final" id="resultadoFinal" hidden>
+        <h3>✅ Resultado final</h3>
+        <div id="textoResultado"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <p>
+      Proyecto de portafolio · Demostración de <strong>agentes de IA con tool-use</strong>
+      (razonar → elegir herramienta → ejecutar → responder), la habilidad más pedida hoy en
+      automatización con LLM. El modo real con <em>function calling</em> es opcional; el modo
+      simulado funciona 100% en el navegador con datos sintéticos.
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
